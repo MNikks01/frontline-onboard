@@ -1,0 +1,15 @@
+groups:
+  - name: latency
+    rules:
+      - record: route:http_request_duration_seconds:p95_5m
+        expr: histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))
+      - record: route:http_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))
+      - record: job:http_requests:error_ratio_5m
+        expr: sum by (job) (rate(http_request_duration_seconds_count{status_code=~"5.."}[5m])) / clamp_min(sum by (job) (rate(http_request_duration_seconds_count[5m])), 1e-9)
+  - name: onboarding
+    rules:
+      - record: onboarding:escalation_ratio_1h
+        expr: sum(rate(onboarding_messages_total{outcome="escalated"}[1h])) / clamp_min(sum(rate(onboarding_messages_total{outcome=~"handled|escalated"}[1h])), 1e-9)
+      - record: whatsapp:send_failure_ratio_15m
+        expr: sum(rate(whatsapp_messages_total{direction="out",status="failed"}[15m])) / clamp_min(sum(rate(whatsapp_messages_total{direction="out",status=~"sent|failed"}[15m])), 1e-9)
