@@ -2,6 +2,8 @@
 
 Indian staffing agencies onboard blue-collar workers over phone calls and paper: a recruiter calls each worker, reads out what to bring, chases a photo of their Aadhaar card, writes down a bank account and finds them a shift. Frontline Onboard puts that on the agency's WhatsApp number. The worker messages it in English or Hindi. An agent asks for their name, their Aadhaar (a photo, read by Claude, or the typed number), their bank account and IFSC, and books their first shift. It answers questions from the agency's FAQ, and hands the conversation to a person when it cannot help. The agency sees where every worker is on a status dashboard, reviews each finished worker and approves or rejects them.
 
+![frontline-onboard demo](docs/demo.gif)
+
 ## Features
 
 - **WhatsApp flow:** a WhatsApp Cloud API webhook, signed by Meta and checked against the app secret. Each message is queued and the webhook answers at once. One worker's messages are handled one at a time, in the order they arrived. Different workers run in parallel. Meta's redeliveries are dropped by message id.
